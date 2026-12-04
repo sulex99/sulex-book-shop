@@ -1202,15 +1202,29 @@ document.getElementById('order-form').addEventListener('submit',async function(e
  e.preventDefault();
  const name=document.getElementById('buyer-name').value.trim(),phone=document.getElementById('buyer-phone').value.trim(),payment=document.getElementById('buyer-payment').value,reference=document.getElementById('buyer-ref').value.trim();
  const status=document.getElementById('book-order-status');
+ const btn=this.querySelector('button[type="submit"]');
  const url=createUrl(name,phone,payment,reference);
+ if(btn)btn.disabled=true;
+ if(status)status.textContent='Dalabka waa la kaydinayaa… fadlan sug.';
  try{
-  await window.sulexSaveBookOrder({name,phone,payment,reference});
-  if(status)status.textContent='Dalabka waa la diiwaangeliyay. WhatsApp ayaa kuu furmaya; rasiidka halkaas ku dir.';
+  const orderId=await window.sulexSaveBookOrder({name,phone,payment,reference});
+  if(status){
+   status.textContent='✅ Dalabka waa lagu kaydiyay Firestore. Order ID: '+orderId+' — ';
+   const link=document.createElement('a');
+   link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+   link.textContent='Hadda WhatsApp ku dir rasiidka';
+   link.style.cssText='color:#ffe19b;text-decoration:underline;font-weight:800';
+   status.append(link);
+  }
  }catch(err){
-  if(status)status.textContent='WhatsApp ayaa kuu furmaya, balse kaydinta dalabka way fashilantay. Fadlan rasiidka WhatsApp ku dir.';
   console.error('Sulex book order save failed',err);
- }
- window.location.href=url;
+  if(status)status.textContent='❌ Dalabka lama kaydin: '+(err?.code||err?.message||'Khalad aan la aqoon')+'. WhatsApp si gooni ah ayaad uga diri kartaa.';
+  const fallback=document.createElement('a');
+  fallback.href=url;fallback.target='_blank';fallback.rel='noopener noreferrer';
+  fallback.textContent='WhatsApp fur';
+  fallback.style.cssText='display:inline-block;margin-left:8px;color:#ffe19b;text-decoration:underline;font-weight:800';
+  if(status)status.append(fallback);
+ }finally{if(btn)btn.disabled=false}
 });
 
 document.getElementById('device-id-form').addEventListener('submit',function(e){
