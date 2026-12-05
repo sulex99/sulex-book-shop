@@ -394,7 +394,7 @@ body,#view-home,#sulex-market,.sulex-market-page{background:#f7f4ed;color:#20344
 <p class="sm-muted">Ka dooro Gallery-ga taleefanka. Sawirradu waxay si otomaatig ah ugu dhex muuqanayaan qoraalka. Waxaa la yareynayaa cabbirkooda si Firestore-ka bilaashka ah loogu kaydiyo.</p>
 <p><button type="button" id="sm-adwa-preset" class="sm-btn sm-outline sm-full">🖼️ Adeegso 4-ta sawir ee Adwa — sawir soo dejin looma baahna</button></p>
 <p id="sm-adwa-photo-status" class="sm-muted" role="status"></p>
-<label>Qoraalka oo dhan (sirta iibsadayaasha)<textarea id="sm-product-body" maxlength="150000" placeholder="Halkan ku dheji joornaalka dhammaystiran. Ha ku kaydin public GitHub." required="" rows="12"></textarea></label><button class="sm-btn sm-main sm-full" id="sm-publish-btn" type="submit">📢 Daabac hadda</button><p class="sm-muted" id="sm-publish-msg" role="status"></p></form></div><div class="sm-admin-card"><h3>Dalabyada sugaya xaqiijinta</h3><div id="sm-admin-orders">Waxaa la soo rarayaa…</div><hr/><h3>Links-ka baraha bulshada</h3><form id="sm-social-form"><label>Facebook URL<input id="sm-social-facebook" placeholder="https://www.facebook.com/..." type="url"/></label><label>TikTok URL<input id="sm-social-tiktok" placeholder="https://www.tiktok.com/@..." type="url"/></label><label>Instagram URL<input id="sm-social-instagram" placeholder="https://www.instagram.com/..." type="url"/></label><button class="sm-btn sm-outline" type="submit">Kaydi links-ka</button><p class="sm-muted" id="sm-social-msg"></p></form></div></div></div></section></div></section>
+<label>Qoraalka oo dhan (sirta iibsadayaasha)<textarea id="sm-product-body" maxlength="150000" placeholder="Halkan ku dheji joornaalka dhammaystiran. Ha ku kaydin public GitHub." required="" rows="12"></textarea></label><button class="sm-btn sm-main sm-full" id="sm-publish-btn" type="submit">📢 Daabac hadda</button><p class="sm-muted" id="sm-publish-msg" role="status"></p></form></div><div class="sm-admin-card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3 style="margin:0">📦 Dalabyada macaamiisha</h3><button class="sm-btn sm-outline" id="sm-orders-refresh" type="button">🔄 Cusboonaysii</button></div><p class="sm-muted">Halkan waxaad ka arkaysaa dalabyada buugga Amharic–Somali iyo jaraa’idka/imtixaannada. Dalab kasta xaaladdiisa waa la muujinayaa.</p><div id="sm-admin-orders">Waxaa la soo rarayaa…</div><hr/><h3>Links-ka baraha bulshada</h3><form id="sm-social-form"><label>Facebook URL<input id="sm-social-facebook" placeholder="https://www.facebook.com/..." type="url"/></label><label>TikTok URL<input id="sm-social-tiktok" placeholder="https://www.tiktok.com/@..." type="url"/></label><label>Instagram URL<input id="sm-social-instagram" placeholder="https://www.instagram.com/..." type="url"/></label><button class="sm-btn sm-outline" type="submit">Kaydi links-ka</button><p class="sm-muted" id="sm-social-msg"></p></form></div></div></div></section></div></section>
 </div>
 <div aria-labelledby="sm-reader-title" aria-modal="true" class="sm-dialog" hidden="" id="sm-reader" role="dialog"><div class="sm-dialog-panel sm-reader-panel"><div class="sm-dialog-head"><h2 id="sm-reader-title">Joornaalka</h2><button aria-label="Xir" class="sm-x" id="sm-reader-close" type="button">×</button></div><p class="sm-muted" id="sm-reader-note"></p><article class="sm-reader-body" id="sm-reader-content"></article><div class="sm-watermark" id="sm-reader-watermark"></div></div></div>
 <div aria-labelledby="sm-order-title" aria-modal="true" class="sm-dialog" hidden="" id="sm-order" role="dialog"><div class="sm-dialog-panel"><div class="sm-dialog-head"><h2 id="sm-order-title">Dalbo joornaalka</h2><button aria-label="Xir" class="sm-x" id="sm-order-close" type="button">×</button></div><div class="sm-price-details"><p id="sm-order-desc"></p><p><b>Telebirr / E-Birr / Coopay:</b> <span>+251913453802</span></p><p><b>CBE:</b> <span>1000148609288</span></p><p class="sm-muted">Hubi magaca qofka lacagta qaadanaya ka hor intaadan wareejin. Ka dib rasiidka/transaction ID noo soo dir. Furitaanka wuxuu dhacayaa kaliya ka dib xaqiijinta maamulka.</p></div><form id="sm-order-form"><label>Habka lacagta<select id="sm-pay-method" required=""><option value="Telebirr">Telebirr</option><option value="CBE">CBE</option><option value="E-Birr">E-Birr</option><option value="Coopay">Coopay</option></select></label><label>Transaction ID / Tixraaca lacagta<input id="sm-pay-ref" maxlength="100" placeholder="Tixraaca rasiidka" required="" type="text"/></label><button class="sm-btn sm-main sm-full" type="submit">Dir dalabka &amp; fur WhatsApp</button><p class="sm-muted" id="sm-order-message" role="status"></p></form></div></div>
@@ -1133,19 +1133,44 @@ el('sm-publish-form').addEventListener('submit',async e=>{
 });
 async function loadAdminOrders(){
   if(!isAdmin())return;
+  const host=el('sm-admin-orders');
+  host.textContent='Dalabyada waa la soo rarayaa…';
   try{
     const res=await getDocs(collection(db,'sulex_orders'));
-    adminOrders=res.docs.map(d=>({id:d.id,...d.data()})).filter(o=>o.status==='pending');
+    adminOrders=res.docs.map(d=>({id:d.id,...d.data()}));
     adminOrders.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-    const host=el('sm-admin-orders');host.replaceChildren();
-    if(!adminOrders.length){host.textContent='Ma jiraan dalabyo sugaya xaqiijin.';return}
+    host.replaceChildren();
+    if(!adminOrders.length){host.textContent='Weli wax dalab ah lama helin.';return}
+    const pendingCount=adminOrders.filter(o=>(o.status||'pending')==='pending').length;
+    const summary=document.createElement('p');summary.className='sm-muted';
+    summary.textContent='Wadarta dalabyada: '+adminOrders.length+' • Sugaya xaqiijin: '+pendingCount;
+    host.append(summary);
     adminOrders.forEach(o=>{
       const panel=document.createElement('div');panel.className='sm-admin-order';
-      panel.innerHTML=`<b>${esc(o.productTitle)}</b><p><b>Gmail:</b> ${esc(o.email||'Dalab website')}</p>${o.customerName?`<p><b>Magac:</b> ${esc(o.customerName)}</p>`:''}${o.customerPhone?`<p><b>Telefoon:</b> ${esc(o.customerPhone)}</p>`:''}<p><b>Habka:</b> ${esc(o.method)} • <b>Transaction ID:</b> ${esc(o.ref)}</p><p><small>Order ID: ${esc(o.id)}</small></p><button class="sm-btn sm-main" type="button">${o.productId==='amharic-somali-book-1'?'✅ Xaqiiji lacagta':'✅ Xaqiiji lacagta oo fur'}</button>`;
-      panel.querySelector('button').addEventListener('click',()=>approve(o));host.append(panel);
+      const status=o.status||'pending';
+      const product=products.find(p=>p.id===o.productId);
+      const price=o.productId==='amharic-somali-book-1'?'300 Birr':(product?money(product.price):'Qiime ka hubi alaabta');
+      const seconds=o.createdAt?.seconds||0;
+      const dateLabel=seconds?new Date(seconds*1000).toLocaleString('so-ET'):'Waqtiga lama hayo';
+      panel.innerHTML=`<b>${esc(o.productTitle||product?.title||'Dalab aan cinwaan lahayn')}</b>
+        <p><b>Xaalad:</b> <span class="status-tag">${esc(status==='pending'?'Sugaya xaqiijin':status==='approved'?'La ansixiyay':status)}</span></p>
+        <p><b>Qiime:</b> ${esc(price)}</p>
+        <p><b>Gmail:</b> ${esc(o.email||'Lama hayo')}</p>
+        ${o.customerName?`<p><b>Magac:</b> ${esc(o.customerName)}</p>`:''}
+        ${o.customerPhone?`<p><b>Telefoon:</b> ${esc(o.customerPhone)}</p>`:''}
+        <p><b>Habka lacagta:</b> ${esc(o.method||'Lama hayo')}</p>
+        <p><b>Transaction ID:</b> <code>${esc(o.ref||'Lama hayo')}</code></p>
+        <p><small>Taariikh: ${esc(dateLabel)}<br>Order ID: ${esc(o.id)}</small></p>`;
+      if(status==='pending'){
+        const button=document.createElement('button');button.className='sm-btn sm-main';button.type='button';
+        button.textContent=o.productId==='amharic-somali-book-1'?'✅ Xaqiiji lacagta':'✅ Xaqiiji lacagta oo fur';
+        button.addEventListener('click',()=>approve(o));panel.append(button);
+      }
+      host.append(panel);
     });
-  }catch(e){el('sm-admin-orders').textContent='Dalabyada lama soo saari karo: '+errorText(e)}
+  }catch(e){host.textContent='Dalabyada lama soo saari karo: '+errorText(e)}
 }
+el('sm-orders-refresh')?.addEventListener('click',loadAdminOrders);
 async function approve(o){
   if(!isAdmin())return;
   const p=products.find(x=>x.id===o.productId);
