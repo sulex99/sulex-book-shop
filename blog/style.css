@@ -7,3 +7,18 @@ article h2, article h3 {
     margin-top: 28px;
     margin-bottom: 14px;
 }
+
+/* Compact article buttons, matching Book Shop colors */
+main > .grid {margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.grid > .tile {padding:0;border:0;background:transparent;box-shadow:none;min-width:0}
+.grid > .tile > small,.grid > .tile > p {display:none}
+.grid > .tile > h2 {margin:0;height:100%;font-size:1rem;line-height:1.4}
+.grid > .tile > h2 > a {display:flex;align-items:center;justify-content:center;text-align:center;min-height:112px;height:100%;padding:14px 12px;border-radius:16px;border:1px solid #ffffff55;border-bottom:4px solid #d5a64e;background:#6942a1;color:white;text-decoration:none;overflow-wrap:anywhere;box-shadow:0 6px 16px #15284b20;transition:transform .18s,box-shadow .18s}
+.grid > .tile:nth-child(6n+2) > h2 > a {background:#087f77}
+.grid > .tile:nth-child(6n+3) > h2 > a {background:#ae6721}
+.grid > .tile:nth-child(6n+4) > h2 > a {background:#385c9c}
+.grid > .tile:nth-child(6n+5) > h2 > a {background:#a04468}
+.grid > .tile:nth-child(6n+6) > h2 > a {background:#39664a}
+.grid > .tile > h2 > a:hover {transform:translateY(-2px);box-shadow:0 9px 20px #15284b30}
+.grid > .tile > h2 > a:focus-visible {outline:3px solid #132747;outline-offset:3px}
+@media(max-width:560px){main > .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid > .tile > h2{font-size:.85rem}.grid > .tile > h2 > a{min-height:105px;padding:10px 7px}}
