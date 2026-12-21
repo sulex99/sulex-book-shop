@@ -22,3 +22,6 @@ main > .grid {margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(1
 .grid > .tile > h2 > a:hover {transform:translateY(-2px);box-shadow:0 9px 20px #15284b30}
 .grid > .tile > h2 > a:focus-visible {outline:3px solid #132747;outline-offset:3px}
 @media(max-width:560px){main > .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid > .tile > h2{font-size:.85rem}.grid > .tile > h2 > a{min-height:105px;padding:10px 7px}}
+
+/* Khariidadaha maqaallada iyo xigashada sawirrada */
+.article-map{margin:28px 0;padding:16px;border:1px solid #dce5e7;border-radius:14px;background:#f4faf9;overflow-wrap:anywhere}.article-map h2{margin:0 0 10px}.article-map iframe{display:block;width:100%;height:340px;border:0;border-radius:10px;background:#e7eeed}.article-map p:last-child{margin:12px 0 0}.article-map a{color:#087e80;font-weight:700}.image-credit{font-size:.9rem;color:#58687e;margin:6px 0 18px}@media(max-width:560px){.article-map{padding:10px}.article-map iframe{height:280px}}
