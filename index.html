@@ -668,15 +668,19 @@ function renderProducts(){
    const label=document.createElement('div');label.className='sm-card-kicker';label.textContent='J'+String(i+1).padStart(3,'0');item.prepend(label);
    // Match the journal by its title, not its changing catalog position.
    const title=String(p.title||'').normalize('NFKC').trim();
-   if(/\bmadaxweyn\w*\s+(?:ee\s+)?soomaaliya\b/i.test(title)){
+   const isJ002=/\bmadaxweyn\w*\s+(?:ee\s+)?soomaaliya\b/i.test(title);
+   const isJ003=/\b(?:hoggaam\w*|madaxweyn\w*)\b/i.test(title) && /\b(?:DDS|deegaanka\s+soomaalida)\b/i.test(title);
+   const gumroadJournal=isJ003?{id:'J003',url:'https://sulexium.gumroad.com/l/somali-region-leaders-1993-2018'}:
+     isJ002?{id:'J002',url:'https://sulexium.gumroad.com/l/somalia-presidents-1960-2026'}:null;
+   if(gumroadJournal){
      const international=document.createElement('a');
      international.className='sm-btn sm-main';
      international.style.cssText='width:100%;margin-top:12px';
-     international.href='https://sulexium.gumroad.com/l/somalia-presidents-1960-2026';
+     international.href=gumroadJournal.url;
      international.target='_blank';
      international.rel='noopener noreferrer';
      international.textContent='Buy PDF – $2.99';
-     international.setAttribute('aria-label','Buy J002 PDF – $2.99 on Gumroad');
+     international.setAttribute('aria-label','Buy '+gumroadJournal.id+' PDF – $2.99 on Gumroad');
      item.append(international);
    }
    jhost.append(item);
