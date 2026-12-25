@@ -668,10 +668,12 @@ function renderProducts(){
    const label=document.createElement('div');label.className='sm-card-kicker';label.textContent='J'+String(i+1).padStart(3,'0');item.prepend(label);
    // Match the journal by its title, not its changing catalog position.
    const title=String(p.title||'').normalize('NFKC').trim();
+   const isJ001=/\badwa\b/i.test(title) && /\b1896\b/i.test(title);
    const isJ002=/\bmadaxweyn\w*\s+(?:ee\s+)?soomaaliya\b/i.test(title);
    const isJ003=/\b(?:hoggaam\w*|madaxweyn\w*)\b/i.test(title) && /\b(?:DDS|deegaanka\s+soomaalida)\b/i.test(title);
    const gumroadJournal=isJ003?{id:'J003',url:'https://sulexium.gumroad.com/l/somali-region-leaders-1993-2018'}:
-     isJ002?{id:'J002',url:'https://sulexium.gumroad.com/l/somalia-presidents-1960-2026'}:null;
+     isJ002?{id:'J002',url:'https://sulexium.gumroad.com/l/somalia-presidents-1960-2026'}:
+     isJ001?{id:'J001',url:'https://sulexium.gumroad.com/l/battle-of-adwa-1896'}:null;
    if(gumroadJournal){
      const international=document.createElement('a');
      international.className='sm-btn sm-main';
