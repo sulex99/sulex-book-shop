@@ -663,7 +663,24 @@ function renderProducts(){
  const journals=products.filter(p=>p.category==='journal').sort((a,b)=>(a.createdAt?.seconds||0)-(b.createdAt?.seconds||0)||String(a.id).localeCompare(String(b.id))); 
  const jhost=el('sm-journals');jhost.replaceChildren();
  if(!journals.length)empty(jhost,'Joornaal weli lama daabicin.');
- else journals.forEach((p,i)=>{const item=card(p,entitlements.has(p.id));const label=document.createElement('div');label.className='sm-card-kicker';label.textContent='J'+String(i+1).padStart(3,'0');item.prepend(label);jhost.append(item);});
+ else journals.forEach((p,i)=>{
+   const item=card(p,entitlements.has(p.id));
+   const label=document.createElement('div');label.className='sm-card-kicker';label.textContent='J'+String(i+1).padStart(3,'0');item.prepend(label);
+   // Match the journal by its title, not its changing catalog position.
+   const title=String(p.title||'').normalize('NFKC').trim();
+   if(/\bmadaxweyn\w*\s+(?:ee\s+)?soomaaliya\b/i.test(title)){
+     const international=document.createElement('a');
+     international.className='sm-btn sm-main';
+     international.style.cssText='width:100%;margin-top:12px';
+     international.href='https://sulexium.gumroad.com/l/somalia-presidents-1960-2026';
+     international.target='_blank';
+     international.rel='noopener noreferrer';
+     international.textContent='Buy PDF – $2.99';
+     international.setAttribute('aria-label','Buy J002 PDF – $2.99 on Gumroad');
+     item.append(international);
+   }
+   jhost.append(item);
+ });
  for(const grade of ['10','12']) renderExamArchive(grade);
  const mine=products.filter(p=>isAdmin() || entitlements.has(p.id));
  const lib=el('sm-my-books');lib.replaceChildren();
