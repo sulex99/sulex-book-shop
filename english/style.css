@@ -71,16 +71,16 @@ main :is(.cards > a,.menu > .tile,.grid > a.tile,.button,.cta)[href*="online-mar
 main :is(.cards > a,.menu > .tile,.grid > a.tile,.button,.cta)[href*="shop-en"],.menu > .tile.shop{--tile-color:var(--sx-rose)}
 
 /* Match the ten lesson colors from the bilingual Computer Academy. */
-main .cards > a[href$="computer-lesson-1.html"]{--tile-color:#6942a1}
-main .cards > a[href$="computer-lesson-2.html"]{--tile-color:#08766e}
-main .cards > a[href$="computer-lesson-3.html"]{--tile-color:#a45519}
-main .cards > a[href$="computer-lesson-4.html"]{--tile-color:#2b5598}
-main .cards > a[href$="computer-lesson-5.html"]{--tile-color:#266341}
-main .cards > a[href$="computer-lesson-6.html"]{--tile-color:#a13e24}
-main .cards > a[href$="computer-lesson-7.html"]{--tile-color:#145e83}
-main .cards > a[href$="computer-lesson-8.html"]{--tile-color:#963d68}
-main .cards > a[href$="computer-lesson-9.html"]{--tile-color:#47576f}
-main .cards > a[href$="computer-lesson-10.html"]{--tile-color:#56358e}
+main article .cards > a[href$="computer-lesson-1.html"][href]{--tile-color:#6942a1}
+main article .cards > a[href$="computer-lesson-2.html"][href]{--tile-color:#08766e}
+main article .cards > a[href$="computer-lesson-3.html"][href]{--tile-color:#a45519}
+main article .cards > a[href$="computer-lesson-4.html"][href]{--tile-color:#2b5598}
+main article .cards > a[href$="computer-lesson-5.html"][href]{--tile-color:#266341}
+main article .cards > a[href$="computer-lesson-6.html"][href]{--tile-color:#a13e24}
+main article .cards > a[href$="computer-lesson-7.html"][href]{--tile-color:#145e83}
+main article .cards > a[href$="computer-lesson-8.html"][href]{--tile-color:#963d68}
+main article .cards > a[href$="computer-lesson-9.html"][href]{--tile-color:#47576f}
+main article .cards > a[href$="computer-lesson-10.html"][href]{--tile-color:#56358e}
 @media(max-width:760px){main .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}main .cards > a{min-height:112px;padding:13px 9px;font-size:.93rem}main article:has(.cards){padding:14px}main .grid{gap:10px}}
 @media(max-width:380px){main .cards > a{font-size:.85rem;min-height:112px;overflow-wrap:anywhere}main .cards{gap:8px}main article:has(.cards){padding:11px}}
 
