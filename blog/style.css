@@ -25,3 +25,44 @@ main > .grid {margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(1
 
 /* Khariidadaha maqaallada iyo xigashada sawirrada */
 .article-map{margin:28px 0;padding:16px;border:1px solid #dce5e7;border-radius:14px;background:#f4faf9;overflow-wrap:anywhere}.article-map h2{margin:0 0 10px}.article-map iframe{display:block;width:100%;height:340px;border:0;border-radius:10px;background:#e7eeed}.article-map p:last-child{margin:12px 0 0}.article-map a{color:#087e80;font-weight:700}.image-credit{font-size:.9rem;color:#58687e;margin:6px 0 18px}@media(max-width:560px){.article-map{padding:10px}.article-map iframe{height:280px}}
+
+
+/* Sulex design system: accessible category colors, shared by both languages. */
+:root{--sx-navy:#10284b;--sx-gold:#e4b65e;--sx-paper:#f7f4ed;--sx-ink:#20344b;--sx-line:#ded9ce;--sx-blue:#17628c;--sx-purple:#6942a1;--sx-teal:#08766e;--sx-amber:#a45519;--sx-indigo:#385c9c;--sx-rose:#963d68;--sx-green:#39664a;--sx-shadow:0 6px 18px #10284b14}
+
+html{scroll-behavior:smooth}
+body{background:var(--sx-paper);color:var(--sx-ink);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Ethiopic",Arial,sans-serif}
+body > header{background:linear-gradient(115deg,#10284b,#174a66)!important;border-bottom:3px solid var(--sx-gold);color:#fff;box-shadow:0 3px 14px #10284b20}
+body > header nav{gap:8px 12px;align-items:center;flex-wrap:wrap}
+body > header nav > a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:6px 11px;border-radius:10px;color:#fff!important;text-decoration:none;font-weight:650}
+body > header nav > a:hover{background:#ffffff20;text-decoration:none}
+body > header nav > a:last-child:not(:first-child){background:#fff1cf;color:var(--sx-navy)!important}
+body > header nav > strong{font-size:1.05rem;letter-spacing:.025em;color:#fff}
+body > main{width:min(100%,1120px);min-width:0}
+h1{color:var(--sx-navy);font-size:clamp(1.85rem,4.5vw,2.85rem);line-height:1.16;letter-spacing:-.025em}
+h2,h3{line-height:1.3}
+body > footer{max-width:none;background:var(--sx-navy);color:#e2eaf5;padding:26px 18px;border-top:3px solid var(--sx-gold);text-align:center;overflow-wrap:anywhere}
+body > footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+body > footer nav,body > footer div{justify-content:center}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #c48323;outline-offset:3px}
+main img{max-width:100%;height:auto}
+main iframe{max-width:100%}
+input:not([type=radio]):not([type=checkbox]),select,textarea{min-height:44px;max-width:100%;border-radius:10px}
+button,[role=button]{cursor:pointer}
+@media(max-width:600px){body > header nav{gap:6px}body > header nav > a{min-height:40px;font-size:.88rem;padding:6px 9px}body > header nav > strong{flex-basis:100%}body > main{padding-inline:12px}body > footer{font-size:.89rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+body > main{padding-top:24px;padding-bottom:48px}
+body > main > h1{max-width:860px}
+article{border-color:var(--sx-line);box-shadow:var(--sx-shadow);padding:clamp(16px,3.5vw,32px);overflow-wrap:anywhere;min-width:0}
+article h2,article h3{color:#08766e}
+.grid > .tile > h2 > a{border-radius:17px;border-bottom-color:var(--sx-gold);box-shadow:var(--sx-shadow);line-height:1.4}
+.grid > .tile[data-category="Luqadaha"] > h2 > a{background:var(--sx-teal)}
+.grid > .tile[data-category="Buugaagta"] > h2 > a{background:var(--sx-green)}
+.grid > .tile[data-category="Waxbarashada"] > h2 > a{background:var(--sx-amber)}
+.grid > .tile[data-category="Taariikhda"] > h2 > a{background:var(--sx-blue)}
+main > label{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;font-weight:650;margin:8px 12px 8px 0}
+main #q,main #cat{background:white;color:var(--sx-ink)}
+main button[type=submit]{background:var(--sx-teal)}
+main button[type=reset]{background:var(--sx-indigo)}
+@media(max-width:560px){main > label{display:flex;align-items:start;flex-direction:column;margin-right:0}main #q,main #cat{width:100%}main .grid>.tile>h2>a{overflow-wrap:anywhere;min-height:116px}}
